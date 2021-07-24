@@ -55,4 +55,4 @@ Enter the name of the customer when prompted.
 `Common Name (eg: your user, host, or server name) [Easy-RSA CA]:
 `
 
-9. 
+The CA root public key is found at /etc/easy-rsa-customer_name/pki/ca.crt. Take note of this file and location.
