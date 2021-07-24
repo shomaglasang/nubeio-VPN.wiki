@@ -56,3 +56,5 @@ Enter the name of the customer when prompted.
 `
 
 The CA root public key is found at /etc/easy-rsa-customer_name/pki/ca.crt. Take note of this file and location.
+
+## Generate the OpenVPN Server Certificate
