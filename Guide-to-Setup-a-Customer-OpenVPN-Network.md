@@ -8,3 +8,14 @@ A customer is an organization who has the following:
 The OpenVPN network is a facility that allows Users access to their devices regardless of their location.
 
 
+## Components
+### Server
+The server runs Ubuntu 18.04 LTS. The server must have at least one public IP address.
+### Certificate Authority (CA)
+The CA generates the certificates used by the devices and users to connect to the OpenVPN network. Each customer will have their own CA.
+### OpenVPN Server
+OpenVPN server is the VPN engine. Each customer will have at least one instance of OpenVPN server. Each instance will be running a dedicate port number (e.g. 1194 for customer B, 1195 for Customer B).
+### Firewall
+The server uses iptables to prevent cross access between customers. Users can only access their devices.
+
+
