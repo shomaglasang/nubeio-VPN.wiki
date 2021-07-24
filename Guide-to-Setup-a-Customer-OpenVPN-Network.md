@@ -19,3 +19,40 @@ OpenVPN server is the VPN engine. Each customer will have at least one instance 
 The server uses iptables to prevent cross access between customers. Users can only access their devices.
 
 
+## Creating a CA
+1. Login to the server as root.
+2. Download the latest stable version of easy-rsa from https://github.com/OpenVPN/easy-rsa.
+3. Extract the tarball into /etc/easy-rsa-customer_name (replace "customer_name" with the short name of the customer)
+4. Change directory to /etc/easy-rsa-customer_name.
+
+`cd /etc/easy-rsa-customer_name`
+
+5. Copy vars.example to vars.
+
+`cp vars.example vars`
+
+6. Edit vars and set the following customer attributes:
+
+set_var EASYRSA_REQ_COUNTRY    "AU"<br/>
+set_var EASYRSA_REQ_PROVINCE    "Customer Province"<br/>
+set_var EASYRSA_REQ_CITY        "Customer City"<br/>
+set_var EASYRSA_REQ_ORG         "Customer Organization Name"<br/>
+set_var EASYRSA_REQ_EMAIL       "Customer Contact Email Address"<br/>
+set_var EASYRSA_REQ_OU          "Customer Organization Unit"<br/>
+
+
+7. Initialize the CA.
+
+`./easyrsa init-pki`
+
+8. Build the CA.
+
+`./easyrsa build-ca nopass`
+
+The "nopass" option disables assigning a password that will be asked when signing a certificate. 
+Enter the name of the customer when prompted.
+
+`Common Name (eg: your user, host, or server name) [Easy-RSA CA]:
+`
+
+9. 
