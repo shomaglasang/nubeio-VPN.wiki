@@ -57,7 +57,7 @@ Enter the name of the customer when prompted.
 
 The CA root public key is found at /etc/easy-rsa-customer_name/pki/ca.crt. Take note of this file and location.
 
-## Generate OpenVPN Server Certificate
+## Generate the OpenVPN Server Certificate
 Each customer shall only have one instance of OpenVPN server. A server certificate is needed to launch an OpenVPN server.
 1. Change directory to /etc/easy-rsa-customer_name.
 2. Generate a certificate request. The example below will assign "openvpnserver" as the common name of the certificate. You can change it to a name of your preference.
@@ -73,3 +73,22 @@ The generated public key will be at /etc/easy-rsa-customer_name/pki/issued/openv
 
 Take note of their locations.
 
+4. Generate DH key.
+
+`./easyrsa gen-dh`
+
+5. Generate the TLS key.
+
+`./easyrsa gen-dh`
+
+## Configure and start the OpenVPN Server
+1. Change directory to /etc/openvpn.
+2. Copy the CA root certificate into the folder.
+
+`cp /etc/easy-rsa-customer_name/pki/ca.crt .`
+
+3. Copy the server private and public keys into /etc/openvpn/server folder.
+
+`cp /etc/easy-rsa-customer_name/pki/private/openvpnserver.key /etc/easy-rsa-customer_name/pki/issued/openvpnserver.crt /etc/openvpn/server`
+
+4. 
