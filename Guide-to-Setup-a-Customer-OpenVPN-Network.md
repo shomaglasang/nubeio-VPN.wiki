@@ -137,3 +137,13 @@ explicit-exit-notify 1<br/>
 
 `systemctl start openvpn@server`
 
+## Generate User Certificate and OpenVPN Client Configuration File
+
+
+## Generate Device Certificate and OpenVPN Client Configuration File
+
+## Install OpenVPN Client Configuration File Into A Device
+
+## Update Device OpenVPN Configuration File
+
+## Security Best Practices
