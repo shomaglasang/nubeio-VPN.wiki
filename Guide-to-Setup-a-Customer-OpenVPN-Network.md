@@ -103,4 +103,37 @@ The generated TLS key will be at /etc/easy-rsa-customer_name/ta.key
 
 `mkdir -p /etc/openvpn/ccd`
 
-6. 
+6. Edit server.conf file with the lines below.
+
+local 178.128.106.232<br/>
+port 1194<br/>
+proto udp<br/>
+dev tun<br/>
+ca /etc/openvpn/ca.crt<br/>
+cert /etc/openvpn/server/vpnserver.crt<br/>
+key /etc/openvpn/server/vpnserver.key<br/>
+dh dh.pem<br/>
+server 10.8.0.0 255.255.0.0<br/>
+ifconfig-pool-persist /var/log/openvpn/ipp.txt<br/>
+push "route 10.8.0.0 255.255.0.0"<br/>
+client-config-dir /etc/openvpn/ccd<br/>
+route 10.8.0.0 255.255.0.0<br/>
+keepalive 10 120<br/>
+tls-auth ta.key 0<br/>
+cipher AES-256-CBC<br/>
+auth SHA256<br/>
+max-clients 1000<br/>
+user nobody<br/>
+group nogroup<br/>
+persist-key<br/>
+persist-tun<br/>
+status /var/log/openvpn/openvpn-status.log<br/>
+log         /var/log/openvpn/openvpn.log<br/>
+log-append  /var/log/openvpn/openvpn.log<br/>
+verb 3<br/>
+explicit-exit-notify 1<br/>
+
+7. Start OpenVPN server service.
+
+`systemctl start openvpn@server`
+
