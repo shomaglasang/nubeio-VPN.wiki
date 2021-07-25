@@ -77,9 +77,13 @@ Take note of their locations.
 
 `./easyrsa gen-dh`
 
+The generated DH key will be at /etc/easy-rsa-customer_name/pki/dh.pem
+
 5. Generate the TLS key.
 
-`./easyrsa gen-dh`
+`openvpn --genkey --secret ta.key`
+
+The generated TLS key will be at /etc/easy-rsa-customer_name/ta.key
 
 ## Configure and start the OpenVPN Server
 1. Change directory to /etc/openvpn.
@@ -91,4 +95,12 @@ Take note of their locations.
 
 `cp /etc/easy-rsa-customer_name/pki/private/openvpnserver.key /etc/easy-rsa-customer_name/pki/issued/openvpnserver.crt /etc/openvpn/server`
 
-4. 
+4. Copy the DH key and TLS key files into the folder.
+
+`cp /etc/easy-rsa-customer_name/pki/dh.pem /etc/easy-rsa-customer_name/ta.key .`
+
+5. Create the client specific configuration directory.
+
+`mkdir -p /etc/openvpn/ccd`
+
+6. 
