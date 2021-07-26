@@ -57,6 +57,13 @@ Enter the name of the customer when prompted.
 
 The CA root public key is found at /etc/easy-rsa-customer_name/pki/ca.crt. Take note of this file and location.
 
+9. Create the customer OpenVPN user and device configuration directory.
+
+`mkdir -p /etc/openvpn/client/configs/customer_name/users`
+
+`mkdir -p /etc/openvpn/client/configs/customer_name/devices`
+
+
 ## Generate the OpenVPN Server Certificate
 Each customer shall only have one instance of OpenVPN server. A server certificate is needed to launch an OpenVPN server.
 1. Change directory to /etc/easy-rsa-customer_name.
