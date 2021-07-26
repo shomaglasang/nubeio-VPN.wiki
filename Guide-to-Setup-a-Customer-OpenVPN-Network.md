@@ -170,7 +170,11 @@ Take note of their locations.
 
 6. Edit customer-user_name.ovpn. Copy the contents of the user private and public key files generated in step#3 inside the <cert> and <key> tags.
 
-7. Upload/Import the user OpenVPN client configuration file.
+7. Determine the next available IP address from the customer User IP address pool
+
+8. Create/Edit the OpenVPN client specific configuration file in /etc/openvpn/ccd/customer-user_name and add the line below.
+
+`ifconfig-push <ip-address> <ip-address + 1>`
 
 ## Generate Device Certificate and OpenVPN Client Configuration File
 Get the name of the device. This can be a hostname, a device ID or a textual name. The name must unique within the customer.
@@ -197,6 +201,12 @@ Take note of their locations.
 `cp /etc/openvpn/client/configs/template/device.ovpn customer-user_name.ovpn`
 
 6. Edit customer-device_name.ovpn. Copy the contents of the user private and public key files generated in step#3 inside the <cert> and <key> tags.
+
+7. Determine the next available IP address from the customer Device IP address pool
+
+8. Create/Edit the OpenVPN client specific configuration file in /etc/openvpn/ccd/customer-device_name and add the line below.
+
+`ifconfig-push <ip-address> <ip-address + 1>`
 
 ## Install OpenVPN Client Configuration File Into A Device
 In this procedure, we will use Raspberry PI as the target device.
