@@ -179,3 +179,9 @@ Take note of their locations.
 ## Update Device OpenVPN Configuration File
 
 ## Security Best Practices
+1. Only allow single session per certificate (Already implemented).
+2. Shorten certificate expiration date to 6 months.
+3. Regular audit of certificate usage, logins and OpenVPN server logs.
+4. Generate regular weekly and monthly reports.
+5. Generate an updated CRL when a certificate is revoked.
+6. Allow access from whitelisted users (based on IP address)
