@@ -145,7 +145,32 @@ explicit-exit-notify 1<br/>
 `systemctl start openvpn@server`
 
 ## Generate User Certificate and OpenVPN Client Configuration File
+Get the name of the OpenVPN user. This can be an email address, username or a textual name. The name must unique within the customer.
 
+1. Change directory to /etc/easy-rsa-customer_name.
+2. Generate a certificate request.
+
+`./easyrsa gen-req customer-user_name nopass`
+
+Replace "customer-user_name" with the actual name of the user.
+
+3. Sign the certificate request.
+
+`./easyrsa sign-req client customer-user_name`
+
+The generated private key will be at /etc/easy-rsa-customer_name/pki/private/customer-user_name.key.
+The generated public key will be at /etc/easy-rsa-customer_name/pki/issued/customer-user_name.crt.
+
+Take note of their locations.
+
+4. Change directory to /etc/openvpn/client/configs/customer_name/users
+5. Copy the OpenVPN user client config template. Make sure the filename ends with ".ovpn" extension.
+
+`cp /etc/openvpn/client/configs/template/user.ovpn customer-user_name.ovpn`
+
+6. Edit customer-user_name.ovpn. Copy the contents of the user private and public key files generated in step#3 inside the <cert> and <key> tags.
+
+7. Upload/Import the user OpenVPN client configuration file.
 
 ## Generate Device Certificate and OpenVPN Client Configuration File
 
