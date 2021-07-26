@@ -173,8 +173,62 @@ Take note of their locations.
 7. Upload/Import the user OpenVPN client configuration file.
 
 ## Generate Device Certificate and OpenVPN Client Configuration File
+Get the name of the device. This can be a hostname, a device ID or a textual name. The name must unique within the customer.
+
+1. Change directory to /etc/easy-rsa-customer_name.
+2. Generate a certificate request.
+
+`./easyrsa gen-req customer-device_name nopass`
+
+Replace "customer-device_name" with the actual name of the device.
+
+3. Sign the certificate request.
+
+`./easyrsa sign-req client customer-device_name`
+
+The generated private key will be at /etc/easy-rsa-customer_name/pki/private/customer-device_name.key.
+The generated public key will be at /etc/easy-rsa-customer_name/pki/issued/customer-device_name.crt.
+
+Take note of their locations.
+
+4. Change directory to /etc/openvpn/client/configs/customer_name/devices
+5. Copy the OpenVPN device client config template. Make sure the filename ends with ".ovpn" extension.
+
+`cp /etc/openvpn/client/configs/template/device.ovpn customer-user_name.ovpn`
+
+6. Edit customer-device_name.ovpn. Copy the contents of the user private and public key files generated in step#3 inside the <cert> and <key> tags.
 
 ## Install OpenVPN Client Configuration File Into A Device
+In this procedure, we will use Raspberry PI as the target device.
+
+1. SSH to the device.
+2. Update the system package list.
+
+`sudo apt update`
+
+3. Install the OpenVPN client.
+
+`sudo apt install openvpn`
+
+4. Download the device OpenVPN configuration file into /etc/openvpn.
+
+5. Rename the .ovpn file into client.conf file.
+
+`mv /etc/openvpn/customer-device_name /etc/openvpn/client.conf`
+
+6. Start OpenVPN client to connect to the VPN.
+
+`sudo systemctl start openvpn@client`
+
+7. Check if the device is able to connect to the VPN using ifconfig and ping commands.
+
+`sudo ifconfig`
+
+The result ofifconfig command must include the openvpn tunnel interface with an assigned IP address (e.g. 10.8.x.x/24)
+
+`ping 10.8.0.1`
+
+The Server VPN IP address must be reachable and responds to PING requests.
 
 ## Update Device OpenVPN Configuration File
 
