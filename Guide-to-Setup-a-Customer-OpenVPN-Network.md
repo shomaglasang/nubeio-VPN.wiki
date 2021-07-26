@@ -241,6 +241,26 @@ The result ofifconfig command must include the openvpn tunnel interface with an 
 The Server VPN IP address must be reachable and responds to PING requests.
 
 ## Update Device OpenVPN Configuration File
+1. Re-generate device configuration as described in "Generate Device Certificate and OpenVPN Client Configuration File" section.
+2. Add the server's root SSH public key into the device root authorized file.
+
+`scp /root/.ssh/id_rsa.pub pi@device_ip:`
+
+`ssh pi@device_ip`
+
+`sudo su`
+
+`cat id_rsa.pub >> /root/.ssh/authorized_keys`
+
+`rm id_rsa.pub`
+
+3. Upload the newly generated device OpenVPN configuration file into the device.
+
+`scp /etc/openvpn/client/configs/customer_name/devices/customer-device_name.ovpn root@10.8.1.69:/etc/openvpn/client.conf`
+
+4. Restart the device OpenVPN client.
+
+`ssh root@device_up "systemctl restart openvpn"`
 
 ## Security Best Practices
 1. Only allow single session per certificate (Already implemented).
