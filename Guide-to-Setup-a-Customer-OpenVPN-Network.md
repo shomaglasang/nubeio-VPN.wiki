@@ -145,7 +145,7 @@ explicit-exit-notify 1<br/>
 `systemctl start openvpn@server`
 
 ## Generate User Certificate and OpenVPN Client Configuration File
-Get the name of the OpenVPN user. This can be an email address, username or a textual name. The name must unique within the customer.
+Get the name of the OpenVPN user. This can be an email address, username or a textual name. The name must be unique within the customer.
 
 1. Change directory to /etc/easy-rsa-customer_name.
 2. Generate a certificate request.
@@ -177,7 +177,7 @@ Take note of their locations.
 `ifconfig-push <ip-address> <ip-address + 1>`
 
 ## Generate Device Certificate and OpenVPN Client Configuration File
-Get the name of the device. This can be a hostname, a device ID or a textual name. The name must unique within the customer.
+Get the name of the device. This can be a hostname, a device ID or a textual name. The name must be unique within the customer.
 
 1. Change directory to /etc/easy-rsa-customer_name.
 2. Generate a certificate request.
