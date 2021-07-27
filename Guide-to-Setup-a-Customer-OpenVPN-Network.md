@@ -14,7 +14,7 @@ The server runs Ubuntu 18.04 LTS. The server must have at least one public IP ad
 ### Certificate Authority (CA)
 The CA generates the certificates used by the devices and users to connect to the OpenVPN network. Each customer will have their own CA.
 ### OpenVPN Server
-OpenVPN server is the VPN engine. Each customer will have at least one instance of OpenVPN server. Each instance will be running a dedicate port number (e.g. 1194 for customer B, 1195 for Customer B).
+OpenVPN server is the VPN engine. Each customer will have at least one instance of OpenVPN server. Each instance will be running on a dedicated port number (e.g. 1194 for customer B, 1195 for Customer B).
 ### Firewall
 The server uses iptables to prevent cross access between customers. Users can only access their devices.
 
@@ -117,8 +117,8 @@ port 1194<br/>
 proto udp<br/>
 dev tun<br/>
 ca /etc/openvpn/ca.crt<br/>
-cert /etc/openvpn/server/vpnserver.crt<br/>
-key /etc/openvpn/server/vpnserver.key<br/>
+cert /etc/openvpn/server/openvpnserver.crt<br/>
+key /etc/openvpn/server/openvpnserver.key<br/>
 dh dh.pem<br/>
 server 10.8.0.0 255.255.0.0<br/>
 ifconfig-pool-persist /var/log/openvpn/ipp.txt<br/>
