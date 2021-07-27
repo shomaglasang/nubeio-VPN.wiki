@@ -168,7 +168,7 @@ Take note of their locations.
 
 `cp /etc/openvpn/client/configs/template/user.ovpn customer-user_name.ovpn`
 
-6. Edit customer-user_name.ovpn. Copy the contents of the user private and public key files generated in step#3 inside the <cert> and <key> tags.
+6. Edit customer-user_name.ovpn. Copy the contents of the user private and public key files generated in step#3 inside the **cert** and **key** tags.
 
 7. Determine the next available IP address from the customer User IP address pool
 
@@ -200,7 +200,7 @@ Take note of their locations.
 
 `cp /etc/openvpn/client/configs/template/device.ovpn customer-user_name.ovpn`
 
-6. Edit customer-device_name.ovpn. Copy the contents of the user private and public key files generated in step#3 inside the <cert> and <key> tags.
+6. Edit customer-device_name.ovpn. Copy the contents of the user private and public key files generated in step#3 inside the **cert** and **key** tags.
 
 7. Determine the next available IP address from the customer Device IP address pool
 
