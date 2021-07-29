@@ -260,7 +260,7 @@ The Server VPN IP address must be reachable and responds to PING requests.
 
 4. Restart the device OpenVPN client.
 
-`ssh root@device_up "systemctl restart openvpn"`
+`ssh root@device_up "systemctl restart openvpn@client"`
 
 ## Security Best Practices
 1. Only allow single session per certificate (Already implemented).
