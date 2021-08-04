@@ -286,7 +286,7 @@ To prevent cross access between customers and customer devices access other devi
 `iptables -I FORWARD -i tun0 -s 10.8.1.0/24 -d 10.8.200.13/32 -j ACCEPT`
 
 
-If you need to allow 2 devices to access each other, add the following rules.
+<br/>If you need to allow 2 devices to access each other, add the following rules.
 
 1. Add the rule to allow device1 access to device2.
 
