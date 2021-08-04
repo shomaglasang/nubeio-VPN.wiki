@@ -262,6 +262,11 @@ The Server VPN IP address must be reachable and responds to PING requests.
 
 `ssh root@device_up "systemctl restart openvpn@client"`
 
+## Network Permission
+To prevent cross access between customers and customer devices access other devices, add the following iptables rules.
+
+
+
 ## Security Best Practices
 1. Only allow single session per certificate (Already implemented).
 2. Shorten certificate expiration date to 6 months.
