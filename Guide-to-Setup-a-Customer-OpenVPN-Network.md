@@ -286,6 +286,17 @@ To prevent cross access between customers and customer devices access other devi
 `iptables -I FORWARD -i tun0 -s 10.8.1.0/24 -d 10.8.200.13/32 -j ACCEPT`
 
 
+If you need to allow 2 devices to access each other, add the following rules.
+
+1. Add the rule to allow device1 access to device2.
+
+`iptables -I FORWARD -i tun0 -s device1_ip -d device2_ip -j ACCEPT`
+
+2. Add the rule to allow device2 access to device1.
+
+`iptables -I FORWARD -i tun0 -s device2_ip -d device1_ip -j ACCEPT`
+
+
 ## Security Best Practices
 1. Only allow single session per certificate (Already implemented).
 2. Shorten certificate expiration date to 6 months.
