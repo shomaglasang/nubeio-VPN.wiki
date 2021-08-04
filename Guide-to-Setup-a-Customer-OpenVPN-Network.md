@@ -265,6 +265,25 @@ The Server VPN IP address must be reachable and responds to PING requests.
 ## Network Permission
 To prevent cross access between customers and customer devices access other devices, add the following iptables rules.
 
+1. Add the user block rule.
+
+`iptables -I FORWARD -i tun0 -s 10.8.200.13/32 -j DROP`
+
+10.8.200.13 is the user fix VPN IP address.
+
+2. Add the device block rule.
+
+`iptables -I FORWARD -i tun0 -s 10.8.1.0/24 -j DROP`
+
+10.8.1.0/24 is the device VPN IP address pool
+
+3. Add the rule to allow user access to devices.
+
+`iptables -I FORWARD -i tun0 -s 10.8.200.13/32 -d 10.8.1.0/24 -j ACCEPT`
+
+4. Add the rule to allow devices traffic back to user.
+
+`iptables -I FORWARD -i tun0 -s 10.8.1.0/24 -d 10.8.200.13/32 -j ACCEPT`
 
 
 ## Security Best Practices
