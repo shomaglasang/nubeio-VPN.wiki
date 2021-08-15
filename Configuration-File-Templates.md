@@ -21,3 +21,8 @@
 `key-direction 1`<br/>
 `<tls-auth>`<br/>
 `</tls-auth>`<br/>
+
+
+## OpenVPN Client Static IP
+
+`ifconfig-push ip-1 ip-2`
