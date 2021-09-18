@@ -13,6 +13,29 @@ The Client OpenVPN Configuration Generator (gvcf) is a utility program that is u
 - Only for device
 
 
-## Options and Parameters
+## Usage
 
-
+```
+Usage: ./gvcf.php <-n client_name><-c customer_name>[-hvOVSDUR][-t type][-D client_description]
+ [-d device_vpn_ip_pool_network][-u user_vpn_ip_pool_network][-I device_ssh_ip][-P device_ssh_port]
+ [-N device_ssh_username][-X device_ssh_password]
+  Where:
+    h = Show help
+    v = Verbose
+    O = Overwrite existing configs/cert/key
+    V = Do not create client VPN config
+    S = Do not create client specific config
+    D = Do not add client to DB
+    t = Type (device|user). Default to device
+    n = Client common name
+    D = Client description
+    c = Customer name
+    d = Device VPN IP pool network. Default to 10.8.1
+    u = User VPN IP pool network. Defalt 10.8.200
+    U = Upload VPN client configuration into device
+    R = Restart device VPN client service
+    I = Device SSH IP address
+    P = Device SSH Port. Default to 22
+    N = Device SSH Username. Default to pi
+    X = Device SSH Password.
+```
