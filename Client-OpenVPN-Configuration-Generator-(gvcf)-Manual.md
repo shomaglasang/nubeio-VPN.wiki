@@ -39,3 +39,26 @@ Usage: ./gvcf.php <-n client_name><-c customer_name>[-hvOVSDUR][-t type][-D clie
     N = Device SSH Username. Default to pi
     X = Device SSH Password.
 ```
+
+## Commands
+### 1. Generate Device OpenVPN configuration file
+Generate the OpenVPN configuration file for the device with the assigned name **device123** of customer with the name **cba**. A client-customer mapping will be created. The generated configuration file will not be uploaded or installed to the device. The location or path of the generated configuration file is shown in the output.
+```
+Example:
+gvcf.php -c cba -n device123
+```
+```
+Output:
+Starting ./gvcf.php
+- Generating client VPN configuration.
+-- Generated: /etc/openvpn-cba/client/configs/devices/device123.ovpn
+- Generating client specific configuration.
+-- Start VPN IP Pool: 10.8.1
+-- End VPN IP Pool: 10.8.200
+-- Clients found: 21
+-- Last assigned IP: [10.8.1.81]
+-- Next Available IP: [10.8.1.85]
+- Adding client/customer mapping to database.
+-- Client(device) 'device123' added under Customer 'cba'.
+Done.
+```
