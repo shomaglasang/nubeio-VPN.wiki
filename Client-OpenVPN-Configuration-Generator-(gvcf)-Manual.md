@@ -62,3 +62,12 @@ Starting ./gvcf.php
 -- Client(device) 'device123' added under Customer 'cba'.
 Done.
 ```
+### 2. Generate Device OpenVPN configuration file and upload to the device
+Generate the device OpenVPN configuration file and upload the the device.
+```
+Example:
+gvcf.php -c cba -n device123 -U -R -I 10.8.1.69 -N pi -X PASSWORD
+```
+Output:
+```
+```
