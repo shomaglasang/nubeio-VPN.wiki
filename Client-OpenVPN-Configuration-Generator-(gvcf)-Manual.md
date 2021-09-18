@@ -63,7 +63,7 @@ Starting ./gvcf.php
 Done.
 ```
 ### 2. Generate Device OpenVPN configuration file and upload to the device
-Generate the device OpenVPN configuration file and upload the the device. The device VPN IP address is shown in the output.
+Generate the device OpenVPN configuration file and upload to device ``device123``. The device VPN IP address is shown in the output.
 ```
 Example:
 gvcf.php -c cba -n device123 -U -R -I 10.8.1.69 -N pi -X PASSWORD
@@ -81,6 +81,19 @@ Starting ./gvcf.php
 -- Next Available IP: [10.8.1.85]
 - Adding client/customer mapping to database.
 -- Client(device) 'device123' added under Customer 'cba'.
+- Uploading client VPN configuration (/etc/openvpn-cba/client/configs/devices/device123.ovpn) to device.
+- Restarting client VPN.
+Done.
+```
+### 3. Upload the device OpenVPN configuration file
+Upload an existing OpenVPN configuration file of device ``device123``.
+```
+Example:
+gvcf.php -c cba -n device123 -V -S -D -U -R -I 10.8.1.69 -N pi -X N00BRCRC
+```
+Output:
+```
+Starting ./gvcf.php
 - Uploading client VPN configuration (/etc/openvpn-cba/client/configs/devices/device123.ovpn) to device.
 - Restarting client VPN.
 Done.
