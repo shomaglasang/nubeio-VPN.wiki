@@ -41,8 +41,8 @@ Usage: ./gvcf.php <-n client_name><-c customer_name>[-hvOVSDUR][-t type][-D clie
 ```
 
 ## Commands
-### 1. Generate Device OpenVPN configuration file
-Generate the OpenVPN configuration file for the device with the assigned name **device123** of customer with the name **cba**. A client-customer mapping will be created. The generated configuration file will not be uploaded or installed to the device. The location or path of the generated configuration file is shown in the output.
+### 1. Generate a device OpenVPN configuration file
+Generate the OpenVPN configuration file for the device with the assigned name **device123** of customer with the name **cba**. A client-customer mapping will be created. The generated configuration file will not be uploaded or installed to the device. The location or path of the generated configuration file and the device assigned VPN IP address is shown in the output.
 ```
 Example:
 gvcf.php -c cba -n device123
@@ -62,7 +62,7 @@ Starting ./gvcf.php
 -- Client(device) 'device123' added under Customer 'cba'.
 Done.
 ```
-### 2. Generate Device OpenVPN configuration file and upload to the device
+### 2. Generate a device OpenVPN configuration file and upload to the device
 Generate the device OpenVPN configuration file and upload to device ``device123``. The device VPN IP address is shown in the output.
 ```
 Example:
@@ -96,5 +96,26 @@ Output:
 Starting ./gvcf.php
 - Uploading client VPN configuration (/etc/openvpn-cba/client/configs/devices/device123.ovpn) to device.
 - Restarting client VPN.
+Done.
+```
+### 4. Generate a user OpenVPN configuration file.
+Generate the OpenVPN configuration file of user ``user123`` under customer ``cba``. The location or path of the generated OpenVPN configuration file and the user assigned VPN IP address is shown in the result.
+```
+Example:
+gvcf.php -c cba -n user123 -t user123
+```
+Output:
+```
+Starting ./gvcf.php
+- Generating client VPN configuration.
+-- Generated: /etc/openvpn-cba/client/configs/devices/user123.ovpn
+- Generating client specific configuration.
+-- Start VPN IP Pool: 10.8.1
+-- End VPN IP Pool: 10.8.200
+-- Clients found: 22
+-- Last assigned IP: [10.8.1.85]
+-- Next Available IP: [10.8.1.89]
+- Adding client/customer mapping to database.
+-- Client(device) 'user123' added under Customer 'cba'.
 Done.
 ```
