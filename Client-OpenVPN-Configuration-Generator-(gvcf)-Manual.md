@@ -102,20 +102,20 @@ Done.
 Generate the OpenVPN configuration file of user ``user123`` under customer ``cba``. The location or path of the generated OpenVPN configuration file and the user assigned VPN IP address is shown in the result.
 ```
 Example:
-gvcf.php -c cba -n user123 -t user123
+gvcf.php -c cba -n user123 -t user
 ```
 Output:
 ```
 Starting ./gvcf.php
 - Generating client VPN configuration.
--- Generated: /etc/openvpn-cba/client/configs/devices/user123.ovpn
+-- Generated: /etc/openvpn-cba/client/configs/users/user123.ovpn
 - Generating client specific configuration.
--- Start VPN IP Pool: 10.8.1
--- End VPN IP Pool: 10.8.200
--- Clients found: 22
--- Last assigned IP: [10.8.1.85]
--- Next Available IP: [10.8.1.89]
+-- Start VPN IP Pool: 10.8.200
+-- End VPN IP Pool: 10.8.255
+-- Clients found: 2
+-- Last assigned IP: [10.8.200.13]
+-- Next Available IP: [10.8.200.17]
 - Adding client/customer mapping to database.
--- Client(device) 'user123' added under Customer 'cba'.
+-- Client(user) 'user123' added under Customer 'cba'.
 Done.
 ```
