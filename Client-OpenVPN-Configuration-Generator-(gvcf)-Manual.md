@@ -1,6 +1,9 @@
 ## Description
 The Client OpenVPN Configuration Generator (gvcf) is a utility program that is used mainly to generate a Customer client OpenVPN configuration file, both for user and device clients. The program can also be used to upload/install the generated configuration file into the device and restart the OpenVPN service.
 
+## Executable
+/usr/local/bin/gvcf.php
+
 ### Workflow
 1. Generate the user/device certificates.
 2. Generate the user/device OpenVPN configuration file.
@@ -16,7 +19,7 @@ The Client OpenVPN Configuration Generator (gvcf) is a utility program that is u
 ## Usage
 
 ```
-Usage: ./gvcf.php <-n client_name><-c customer_name>[-hvOVSDUR][-t type][-D client_description]
+Usage: /usr/local/bin/gvcf.php <-n client_name><-c customer_name>[-hvOVSDUR][-t type][-D client_description]
  [-d device_vpn_ip_pool_network][-u user_vpn_ip_pool_network][-I device_ssh_ip][-P device_ssh_port]
  [-N device_ssh_username][-X device_ssh_password]
   Where:
@@ -45,11 +48,11 @@ Usage: ./gvcf.php <-n client_name><-c customer_name>[-hvOVSDUR][-t type][-D clie
 Generate the OpenVPN configuration file for the device with the assigned name **device123** of customer with the name **cba**. A client-customer mapping will be created. The generated configuration file will not be uploaded or installed to the device. The location or path of the generated configuration file and the device assigned VPN IP address is shown in the output.
 ```
 Example:
-gvcf.php -c cba -n device123
+/usr/local/bin/gvcf.php -c cba -n device123
 ```
 ```
 Output:
-Starting ./gvcf.php
+Starting /usr/local/bin/gvcf.php
 - Generating client VPN configuration.
 -- Generated: /etc/openvpn-cba/client/configs/devices/device123.ovpn
 - Generating client specific configuration.
@@ -66,11 +69,11 @@ Done.
 Generate the device OpenVPN configuration file and upload to device ``device123``. The device VPN IP address is shown in the output.
 ```
 Example:
-gvcf.php -c cba -n device123 -U -R -I 10.8.1.69 -N pi -X PASSWORD
+/usr/local/bin/gvcf.php -c cba -n device123 -U -R -I 10.8.1.69 -N pi -X PASSWORD
 ```
 Output:
 ```
-Starting ./gvcf.php
+Starting /usr/local/bin/gvcf.php
 - Generating client VPN configuration.
 -- Generated: /etc/openvpn-cba/client/configs/devices/device123.ovpn
 - Generating client specific configuration.
@@ -89,11 +92,11 @@ Done.
 Upload an existing OpenVPN configuration file of device ``device123``.
 ```
 Example:
-gvcf.php -c cba -n device123 -V -S -D -U -R -I 10.8.1.69 -N pi -X N00BRCRC
+/usr/local/bin/gvcf.php -c cba -n device123 -V -S -D -U -R -I 10.8.1.69 -N pi -X N00BRCRC
 ```
 Output:
 ```
-Starting ./gvcf.php
+Starting /usr/local/bin/gvcf.php
 - Uploading client VPN configuration (/etc/openvpn-cba/client/configs/devices/device123.ovpn) to device.
 - Restarting client VPN.
 Done.
@@ -102,11 +105,11 @@ Done.
 Generate the OpenVPN configuration file of user ``user123`` under customer ``cba``. The location or path of the generated OpenVPN configuration file and the user assigned VPN IP address is shown in the result.
 ```
 Example:
-gvcf.php -c cba -n user123 -t user
+/usr/local/bin/gvcf.php -c cba -n user123 -t user
 ```
 Output:
 ```
-Starting ./gvcf.php
+Starting /usr/local/bin/gvcf.php
 - Generating client VPN configuration.
 -- Generated: /etc/openvpn-cba/client/configs/users/user123.ovpn
 - Generating client specific configuration.
