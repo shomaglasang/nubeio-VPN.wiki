@@ -138,5 +138,9 @@ Generate the OpenVPN configuration file of online devices with expiring certific
 Only devices that are connected to the VPN (e.g. online) are checked and updated. The list of online devices are shown in the VPN monitor website http://178.128.106.232.
 ```
 Example:
-/usr/local/bin/gvcf.php -c cba -C -m  180 -p 1196 -X N00BRCRC -x
+/usr/local/bin/gvcf.php -c cba -C -m 2 -p 1196 -X N00BRCRC -x
 ```
+
+The command above uses the following options:
+* xx
+* yy
