@@ -168,3 +168,17 @@ test-d3,"Test-D3 device",device,123.209.238.136,2012,pi,N00BRCRC
 #test-d4,"Test-D4 device",device,123.209.111.19,2023,pi,N00BRCRC
 ```
 
+* The first line is the header. It tells the format of each entry (row) in the file. The script ignores the contents of this line.
+* The script generates the configuration of devices "test-d1" and "test-d2" but does not install them.
+* The script generates the configuration of device "test-d3" and install it via SSH.
+* The script skips entries/rows that start with a #. Nothing is done for device "test-d4".
+
+```
+Example:
+/usr/local/bin/gvcf.php -c cba -B -l device.csv
+```
+The command above uses the following options:
+* Generates devices under customer "cba"
+* Option "-B" instructs the script to read the list of devices from a CSV file.
+* Option "-l device.csv" specifies the filename and path of the CSV file.
+* Any existing configurations (e.g. certificates, keys) are overwritten.
