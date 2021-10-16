@@ -182,3 +182,6 @@ The command above uses the following options:
 * Option "-B" instructs the script to read the list of devices from a CSV file.
 * Option "-l device.csv" specifies the filename and path of the CSV file.
 * Any existing configurations (e.g. certificates, keys) are overwritten.
+
+
+The script emits logs that tells the status of each device, wether the configuration is successfully generated and installed.
