@@ -37,10 +37,20 @@ Usage: /usr/local/bin/gvcf.php <-n client_name><-c customer_name>[-hvOVSDUR][-t 
     u = User VPN IP pool network. Defalt 10.8.200
     U = Upload VPN client configuration into device
     R = Restart device VPN client service
+    a = VPN Server IP address
+    p = VPN Server Port
     I = Device SSH IP address
     P = Device SSH Port. Default to 22
     N = Device SSH Username. Default to pi
     X = Device SSH Password.
+    C = Check customer device certificate expiry.
+    x = Generate and update device config with expired certificate.
+    m = Certificate due to expire in n days. Default to 1.
+    L = Check from list of online devices.
+    F = Check from list of devices in a CSV file.
+    B = Bulk generate and install device configs from a CSV file.
+    l = List of devices in a CSV file for bulk update/install.
+    G = When used with bulk (B), generate and install otherwise no changes.
 ```
 
 ## Commands
