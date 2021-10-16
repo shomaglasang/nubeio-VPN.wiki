@@ -132,3 +132,11 @@ Starting /usr/local/bin/gvcf.php
 -- Client(user) 'user123' added under Customer 'cba'.
 Done.
 ```
+#### 5. Generate and Install Configuration For Online Devices With Expiring Certificates
+Generate the OpenVPN configuration file of online devices with expiring certificates and automatically install to the device. This command is intended to be invoked from a cron job at certain schedule (e.g. daily) to ensure the devices have the updated configuration files.
+
+Only devices that are connected to the VPN (e.g. online) are checked and updated. The list of online devices are shown in the VPN monitor website http://178.128.106.232.
+```
+Example:
+/usr/local/bin/gvcf.php -c cba -C -m  180 -p 1196 -X N00BRCRC -x
+```
