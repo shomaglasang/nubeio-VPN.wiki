@@ -150,8 +150,21 @@ The command above uses the following options:
 * Option "-x" tells the script to generate a new configuration for expired devices and install them. Without this option, the script will not generate and install. It only shows devices with expiring/expired certificates.
 
 
-The following crontab entry runs daily at 1AM. Generate a new configuration and update those devices that will expire the next day. 
+The following crontab entry runs daily at 1AM. Generate a new configuration and install to devices that will expire the next day. 
 ```
 0 1 * * * /usr/local/bin/gvcf.php -c ca -C -m 1 -p 1196 -X N00BRCRC -x
 ```
 The script emits runtime messages that can be see from the system log. They are useful for conducting an audit or troubleshooting.
+
+#### 6. Generate and Install Device Configurations In Bulk
+This command is used to generate and install configurations for multiple devices in a single command. This is intended for customers with huge number of devices (e.g. in hundreds or thousands). The command reads the list of devices from a CSV file.
+
+The following is a sample device CSV file.
+```
+device_name,description,type,ssh_ip,ssh_port,ssh_username,ssh_password
+test-d1,"Test-D1 device",device,,,,
+test-d2,"Test-D2 device",device,,,,
+test-d3,"Test-D3 device",device,123.209.238.136,2012,pi,N00BRCRC
+#test-d4,"Test-D4 device",device,123.209.111.19,2023,pi,N00BRCRC
+```
+
