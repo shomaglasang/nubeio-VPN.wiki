@@ -148,3 +148,10 @@ The command above uses the following options:
 * Option "-p 1196" specifies port 1196 as the server port to be used in the new configuration file.
 * Option "-X N00BRCRC" specifies the SSH password that will be used to login to the device. The default SSH username is "pi".
 * Option "-x" tells the script to generate a new configuration for expired devices and install them. Without this option, the script will not generate and install. It only shows devices with expiring/expired certificates.
+
+
+The following crontab entry runs daily at 1AM. Generate a new configuration and update those devices that will expire the next day. 
+```
+0 1 * * * /usr/local/bin/gvcf.php -c ca -C -m 1 -p 1196 -X N00BRCRC -x
+```
+The script emits runtime messages that can be see from the system log. They are useful for conducting an audit or troubleshooting.
