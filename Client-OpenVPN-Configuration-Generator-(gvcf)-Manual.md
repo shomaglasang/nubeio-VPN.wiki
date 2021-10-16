@@ -142,5 +142,9 @@ Example:
 ```
 
 The command above uses the following options:
-* xx
-* yy
+* Check devices under customer "cba"
+* Option "-C" specifies to check for devices with expiring certificates.
+* Option "-m 2" set the device certificate expiration date 2 days from the actual expiration date. If the expiration date passed the current date, the device configuration is considered expired.
+* Option "-p 1196" specifies port 1196 as the server port to be used in the new configuration file.
+* Option "-X N00BRCRC" specifies the SSH password that will be used to login to the device. The default SSH username is "pi".
+* Option "-x" tells the script to generate a new configuration for expired devices and install them. Without this option, the script will not generate and install. It only shows devices with expiring/expired certificates.
