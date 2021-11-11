@@ -231,6 +231,7 @@ In this procedure, we will use Raspberry PI as the target device.
 `sudo systemctl start openvpn@client`
 
 7. Enable the OpenVPN client to connect at startup
+
 `sudo systemctl enable openvpn@client`
 
 8. Check if the device is able to connect to the VPN using ifconfig and ping commands.
